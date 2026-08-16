@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - claude/greek-vocabulary-learning-site-3lzy1t
   workflow_dispatch:
 
 permissions:
