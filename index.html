@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>625 Mots de Grec — Vocabulaire &amp; Flashcards</title>
+<meta name="description" content="Apprends les 625 mots de vocabulaire grec les plus courants : liste bilingue anglais/français, flashcards personnalisables et prononciation audio.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇬🇷</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-bg" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-flag">🇬🇷</span>
+    <div>
+      <h1>625 Mots de Grec</h1>
+      <p class="subtitle">Vocabulaire grec moderne — anglais · français · prononciation</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Mode d'apprentissage">
+    <button class="tab-btn active" data-view="list" role="tab" aria-selected="true">📋 Liste</button>
+    <button class="tab-btn" data-view="flashcards" role="tab" aria-selected="false">🃏 Flashcards</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===================== LIST VIEW ===================== -->
+  <section id="view-list" class="view active">
+    <div class="toolbar">
+      <input type="search" id="search-input" placeholder="🔍 Rechercher (anglais, français ou grec)…" aria-label="Rechercher un mot">
+      <select id="category-filter" aria-label="Filtrer par catégorie">
+        <option value="">Toutes les catégories</option>
+      </select>
+      <span id="result-count" class="result-count"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="vocab-table">
+        <thead>
+          <tr>
+            <th>Grec</th>
+            <th>Prononciation</th>
+            <th>Anglais</th>
+            <th>Français</th>
+            <th>Catégorie</th>
+            <th aria-label="Écouter"></th>
+          </tr>
+        </thead>
+        <tbody id="vocab-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== FLASHCARD VIEW ===================== -->
+  <section id="view-flashcards" class="view">
+    <div class="fc-controls">
+      <div class="fc-controls-row">
+        <select id="fc-category-filter" aria-label="Filtrer par catégorie">
+          <option value="">Toutes les catégories (628 mots)</option>
+        </select>
+
+        <select id="fc-direction" aria-label="Sens de la carte">
+          <option value="gr-front">Grec → Traduction</option>
+          <option value="en-front">Anglais → Grec</option>
+          <option value="fr-front">Français → Grec</option>
+        </select>
+
+        <select id="fc-theme" aria-label="Thème des cartes">
+          <option value="grec">🇬🇷 Thème Grec</option>
+          <option value="papyrus">📜 Papyrus</option>
+          <option value="ocean">🌊 Océan Égée</option>
+          <option value="santorin">🌅 Santorin</option>
+          <option value="nuit">🌙 Nuit</option>
+          <option value="pastel">🌸 Pastel</option>
+        </select>
+
+        <button id="fc-shuffle" class="btn" title="Mélanger les cartes">🔀 Mélanger</button>
+      </div>
+      <div class="fc-progress-row">
+        <span id="fc-progress">Carte 1 / 628</span>
+        <div class="fc-progress-bar"><div id="fc-progress-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="fc-stage">
+      <button id="fc-prev" class="fc-nav-btn" aria-label="Carte précédente">‹</button>
+
+      <div id="flashcard" class="flashcard" data-theme="grec" tabindex="0" role="button" aria-label="Cliquer pour retourner la carte">
+        <div class="flashcard-inner">
+          <div class="flashcard-face flashcard-front">
+            <span class="fc-category-badge" id="fc-badge-front"></span>
+            <div class="fc-word" id="fc-word-front"></div>
+            <div class="fc-sub" id="fc-sub-front"></div>
+            <button class="speak-btn" id="fc-speak-front" title="Écouter la prononciation" aria-label="Écouter">🔊</button>
+            <span class="fc-hint">Cliquer pour retourner</span>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <span class="fc-category-badge" id="fc-badge-back"></span>
+            <div class="fc-word fc-word-back" id="fc-word-back"></div>
+            <div class="fc-translit" id="fc-translit-back"></div>
+            <div class="fc-ipa" id="fc-ipa-back"></div>
+            <hr class="fc-divider">
+            <div class="fc-translations">
+              <div><span class="flag">🇬🇧</span> <span id="fc-en-back"></span></div>
+              <div><span class="flag">🇫🇷</span> <span id="fc-fr-back"></span></div>
+            </div>
+            <button class="speak-btn" id="fc-speak-back" title="Écouter la prononciation" aria-label="Écouter">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="fc-next" class="fc-nav-btn" aria-label="Carte suivante">›</button>
+    </div>
+
+    <div class="fc-footer">
+      <button id="fc-know" class="btn btn-good">✅ Je connais</button>
+      <button id="fc-flip" class="btn">🔄 Retourner</button>
+      <button id="fc-dontknow" class="btn btn-bad">❌ À revoir</button>
+    </div>
+    <p class="fc-keys">Raccourcis clavier : <kbd>Espace</kbd> retourner · <kbd>←</kbd>/<kbd>→</kbd> naviguer · <kbd>V</kbd> écouter</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Basé sur la méthode Fluent Forever (Gabriel Wyner) · Prononciation générée via la synthèse vocale du navigateur (voix grecque <code>el-GR</code> si disponible).</p>
+</footer>
+
+<script src="js/vocab.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
